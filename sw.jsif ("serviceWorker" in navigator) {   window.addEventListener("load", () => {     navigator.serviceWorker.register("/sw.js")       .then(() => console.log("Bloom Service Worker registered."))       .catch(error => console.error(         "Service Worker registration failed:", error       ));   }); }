@@ -1,0 +1,101 @@
+const CACHE_NAME = "bloom-tts-v1";
+
+const STATIC_FILES = [
+"/",
+"/index.html",
+"/404.html",
+"/manifest.json"
+];
+
+// Install service worker
+self.addEventListener("install", event => {
+event.waitUntil(
+caches.open(CACHE_NAME)
+.then(cache => cache.addAll(STATIC_FILES))
+.then(() => self.skipWaiting())
+);
+});
+
+// Activate service worker
+self.addEventListener("activate", event => {
+event.waitUntil(
+caches.keys()
+.then(cacheNames => {
+return Promise.all(
+cacheNames
+.filter(name => name.startsWith("bloom-tts-"))
+.filter(name => name !== CACHE_NAME)
+.map(name => caches.delete(name))
+);
+})
+.then(() => self.clients.claim())
+);
+});
+
+// Handle network requests
+self.addEventListener("fetch", event => {
+const request = event.request;
+const url = new URL(request.url);
+
+// Only handle same-origin GET requests.
+if (
+request.method !== "GET" ||
+url.origin !== self.location.origin
+) {
+return;
+}
+
+// Never cache API responses or generated speech.
+if (url.pathname.startsWith("/api/")) {
+return;
+}
+
+// Navigation: try network first, then cached homepage.
+if (request.mode === "navigate") {
+event.respondWith(
+fetch(request)
+.then(response => {
+if (response.ok) {
+const copy = response.clone();
+
+        caches.open(CACHE_NAME)
+          .then(cache => cache.put("/", copy));
+
+      }
+
+      return response;
+    })
+    .catch(async () => {
+      return (
+        await caches.match(request) ||
+        await caches.match("/")
+      );
+    })
+);
+
+return;
+
+}
+
+// Static assets: cache first, then network.
+event.respondWith(
+caches.match(request)
+.then(cachedResponse => {
+if (cachedResponse) {
+return cachedResponse;
+}
+
+    return fetch(request).then(response => {
+      if (response.ok && response.type === "basic") {
+        const copy = response.clone();
+
+        caches.open(CACHE_NAME)
+          .then(cache => cache.put(request, copy));
+      }
+
+      return response;
+    });
+  })
+
+);
+});
