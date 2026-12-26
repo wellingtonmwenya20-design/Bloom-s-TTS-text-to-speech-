@@ -1,0 +1,465 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <meta name="theme-color" content="#07101f">
+  <meta name="description" content="Bloom TTS — Multilingual text-to-speech technology.">  <title>Bloom TTS | Bloom Voice Engine</title>  <style>
+    :root {
+      --background: #07101f;
+      --panel: #101d31;
+      --panel-light: #17263d;
+      --text: #f5f7ff;
+      --muted: #9aabc5;
+      --blue: #59a8ff;
+      --purple: #b879ff;
+      --border: rgba(255,255,255,.09);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--background);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 7%;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: transparent;
+      background-clip: text;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .status span {
+      color: #65e6a1;
+    }
+
+    main {
+      width: min(850px, 92%);
+      margin: 55px auto;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .heading h1 {
+      font-size: clamp(32px, 6vw, 48px);
+      margin-bottom: 10px;
+    }
+
+    .heading h1 span {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      color: transparent;
+      background-clip: text;
+    }
+
+    .heading p {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 25px;
+      box-shadow: 0 15px 45px rgba(0,0,0,.2);
+    }
+
+    label {
+      display: block;
+      margin: 18px 0 9px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    textarea,
+    select,
+    input {
+      width: 100%;
+      background: var(--background);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 180px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    textarea:focus,
+    select:focus {
+      border-color: var(--blue);
+    }
+
+    .counter {
+      text-align: right;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 7px;
+    }
+
+    .settings {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    input[type="range"] {
+      padding: 0;
+      accent-color: var(--blue);
+    }
+
+    .range-value {
+      color: var(--blue);
+      font-size: 13px;
+      margin-top: 7px;
+    }
+
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 13px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .2s;
+    }
+
+    button:disabled {
+      opacity: .5;
+      cursor: not-allowed;
+    }
+
+    .generate {
+      width: 100%;
+      margin-top: 25px;
+      color: white;
+      background: linear-gradient(90deg, #1769ff, #8b5cf6);
+      font-size: 16px;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .audio-panel {
+      display: none;
+      margin-top: 22px;
+      padding: 18px;
+      border-radius: 12px;
+      background: var(--panel-light);
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 12px;
+    }
+
+    .download {
+      background: #1769ff;
+      color: white;
+      margin-top: 12px;
+    }
+
+    .message {
+      margin-top: 15px;
+      color: var(--muted);
+      font-size: 13px;
+      text-align: center;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 35px 15px;
+      font-size: 12px;
+    }
+
+    @media (max-width: 600px) {
+      main {
+        margin: 30px auto;
+      }
+
+      .card {
+        padding: 18px;
+      }
+
+      .settings {
+        grid-template-columns: 1fr;
+        gap: 5px;
+      }
+    }
+  </style></head><body><header>
+  <div class="logo">✿ BLOOM</div>
+  <div class="status">Voice Engine <span>●</span></div>
+</header><main>  <section class="heading">
+    <h1>Give your words a <span>voice.</span></h1>
+    <p>
+      Transform written text into natural-sounding speech
+      with the Bloom Language & Voice Engine.
+    </p>
+  </section>  <section class="card"><label for="textInput">Enter your text</label>
+
+<textarea
+  id="textInput"
+  maxlength="5000"
+  placeholder="Type or paste the text you want Bloom to speak..."
+></textarea>
+
+<div class="counter">
+  <span id="characterCount">0</span>/5000 characters
+</div>
+
+<label for="voiceSelect">Select a voice</label>
+
+<select id="voiceSelect">
+  <option value="">Loading available voices...</option>
+</select>
+
+<div class="settings">
+
+  <div>
+    <label for="rate">Speech speed</label>
+    <input
+      id="rate"
+      type="range"
+      min="0.5"
+      max="2"
+      step="0.1"
+      value="1"
+    >
+    <div class="range-value" id="rateValue">1.0x</div>
+  </div>
+
+  <div>
+    <label for="pitch">Voice pitch</label>
+    <input
+      id="pitch"
+      type="range"
+      min="-20"
+      max="20"
+      step="1"
+      value="0"
+    >
+    <div class="range-value" id="pitchValue">0 Hz</div>
+  </div>
+
+</div>
+
+<button class="generate" id="generateButton">
+  ✦ Generate Speech
+</button>
+
+<div class="message" id="message">
+  Select a voice and enter text to begin.
+</div>
+
+<div class="audio-panel" id="audioPanel">
+
+  <strong>Your generated speech</strong>
+
+  <audio id="audioPlayer" controls></audio>
+
+  <button class="download" id="downloadButton">
+    Download MP3
+  </button>
+
+</div>
+
+  </section></main><footer>
+  Bloom TTS — Building multilingual voice technology for Africa.
+  <br><br>
+  Version 1.0.0
+</footer><script>
+  const textInput = document.getElementById("textInput");
+  const voiceSelect = document.getElementById("voiceSelect");
+  const generateButton = document.getElementById("generateButton");
+  const message = document.getElementById("message");
+  const audioPanel = document.getElementById("audioPanel");
+  const audioPlayer = document.getElementById("audioPlayer");
+
+  const rateInput = document.getElementById("rate");
+  const pitchInput = document.getElementById("pitch");
+
+  let audioUrl = null;
+
+  textInput.addEventListener("input", () => {
+    document.getElementById("characterCount").textContent =
+      textInput.value.length;
+  });
+
+  rateInput.addEventListener("input", () => {
+    document.getElementById("rateValue").textContent =
+      Number(rateInput.value).toFixed(1) + "x";
+  });
+
+  pitchInput.addEventListener("input", () => {
+    document.getElementById("pitchValue").textContent =
+      pitchInput.value + " Hz";
+  });
+
+  async function loadVoices() {
+    try {
+      message.textContent = "Loading available voices...";
+
+      const response = await fetch("/api/tts/voices");
+
+      if (!response.ok) {
+        throw new Error("Unable to load voices.");
+      }
+
+      const data = await response.json();
+
+      voiceSelect.innerHTML = "";
+
+      if (!data.voices || data.voices.length === 0) {
+        voiceSelect.innerHTML =
+          '<option value="">No voices available</option>';
+
+        message.textContent = "No speech voices are currently available.";
+        return;
+      }
+
+      data.voices.forEach(voice => {
+        const option = document.createElement("option");
+
+        option.value = voice.shortName;
+
+        option.textContent =
+          `${voice.localName || voice.displayName} — ${voice.locale} (${voice.gender})`;
+
+        voiceSelect.appendChild(option);
+      });
+
+      message.textContent =
+        `${data.count} voices available.`;
+
+    } catch (error) {
+      voiceSelect.innerHTML =
+        '<option value="">Voice service unavailable</option>';
+
+      message.textContent =
+        "Could not connect to the voice service.";
+    }
+  }
+
+  async function generateSpeech() {
+    const text = textInput.value.trim();
+    const voice = voiceSelect.value;
+
+    if (!text) {
+      message.textContent = "Please enter some text first.";
+      return;
+    }
+
+    if (!voice) {
+      message.textContent = "Please select an available voice.";
+      return;
+    }
+
+    generateButton.disabled = true;
+    generateButton.textContent = "Generating speech...";
+
+    message.textContent = "Bloom is generating your audio.";
+    audioPanel.style.display = "none";
+
+    try {
+      const response = await fetch("/api/tts/speak", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          text,
+          voice,
+          rate: Number(rateInput.value),
+          pitch: Number(pitchInput.value)
+        })
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+
+        throw new Error(
+          errorData.error || "Speech generation failed."
+        );
+      }
+
+      const contentType =
+        response.headers.get("Content-Type") || "";
+
+      if (!contentType.includes("audio/")) {
+        throw new Error("The server did not return audio.");
+      }
+
+      const audioBlob = await response.blob();
+
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+      }
+
+      audioUrl = URL.createObjectURL(audioBlob);
+
+      audioPlayer.src = audioUrl;
+      audioPanel.style.display = "block";
+
+      message.textContent = "Your speech is ready.";
+
+    } catch (error) {
+      message.textContent = error.message;
+    } finally {
+      generateButton.disabled = false;
+      generateButton.textContent = "✦ Generate Speech";
+    }
+  }
+
+  generateButton.addEventListener("click", generateSpeech);
+
+  document.getElementById("downloadButton")
+    .addEventListener("click", () => {
+      if (!audioUrl) return;
+
+      const link = document.createElement("a");
+
+      link.href = audioUrl;
+      link.download = "bloom-speech.mp3";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    });
+
+  loadVoices();
+
+  window.addEventListener("beforeunload", () => {
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+    }
+  });
+</script></body>
+</html>
