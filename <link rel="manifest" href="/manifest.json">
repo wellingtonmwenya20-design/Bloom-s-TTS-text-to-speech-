@@ -1,0 +1,51 @@
+{
+"id": "/",
+"name": "Bloom TTS — Language & Voice Engine",
+"short_name": "Bloom TTS",
+"description": "Bloom's multilingual text-to-speech platform, designed to expand African-language voice technology.",
+"start_url": "/",
+"scope": "/",
+"display": "standalone",
+"orientation": "portrait",
+"background_color": "#07101f",
+"theme_color": "#07101f",
+"categories": [
+"education",
+"utilities",
+"productivity"
+],
+"lang": "en",
+"icons": [
+{
+"src": "/icons/icon-192.png",
+"sizes": "192x192",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/icons/icon-512.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "any"
+},
+{
+"src": "/icons/icon-512-maskable.png",
+"sizes": "512x512",
+"type": "image/png",
+"purpose": "maskable"
+}
+]
+}bloom-tts/
+│
+├── public/
+│   ├── index.html
+│   ├── 404.html
+│   ├── manifest.json
+│   └── icons/
+│
+├── server.js
+├── package.json
+├── render.yaml
+├── .env.example
+├── .gitignore
+└── README.md
